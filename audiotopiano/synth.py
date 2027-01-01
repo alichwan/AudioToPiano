@@ -38,7 +38,7 @@ def piano_tone(midi: int, duration: float, velocity: float, sr: int = OUTPUT_SR)
     tone = partials.sum(axis=1)
 
     attack = 1 - np.exp(-t / 0.0025)
-    release = np.where(t > duration, np.exp(-(t - duration) / (RELEASE_S / 4)), 1.0)
+    release = np.exp(-np.maximum(t - duration, 0.0) / (RELEASE_S / 4))
     tone *= attack * release
     tone /= amps.sum()
     return (tone * velocity).astype(np.float32)
