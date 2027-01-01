@@ -67,7 +67,7 @@ If you upload a file and also record, the uploaded file is used. Remove it
 
 | Setting | What it does | Tip |
 |---|---|---|
-| Max simultaneous notes | Number of strongest frequencies kept per frame | 1 for a solo voice or whistle, 4–6 for chords |
+| Max simultaneous notes | Number of strongest frequencies kept per frame | 1–20. Use 1 for a solo voice or whistle, 4–6 for chords, 12–20 to follow the original more closely (turn off "Suppress harmonics" too) |
 | Peak threshold (dB) | Ignores peaks this much weaker than the strongest peak in the frame | Raise it (e.g. −20) if you get too many notes |
 | Silence gate (dB) | Frames this much quieter than the loudest frame stay silent | Raise it (e.g. −35) to cut background noise |
 | Minimum note length (ms) | Drops very short notes | 100–150 ms for cleaner melodies |

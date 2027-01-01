@@ -34,7 +34,7 @@ def run_conversion(raw: bytes, filename: str, params: dict) -> tuple[Conversion,
 d = AnalysisParams()
 with st.sidebar:
     st.header("Analysis settings")
-    polyphony = st.slider("Max simultaneous notes", 1, 10, d.max_polyphony,
+    polyphony = st.slider("Max simultaneous notes", 1, 20, d.max_polyphony,
                           help="How many of the strongest frequencies are kept per frame.")
     threshold = st.slider("Peak threshold (dB)", -60, -5, int(d.peak_threshold_db),
                           help="Peaks weaker than the frame's strongest peak by more than this are ignored.")
