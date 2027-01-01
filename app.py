@@ -75,6 +75,10 @@ with tab_upload:
         raw, filename = up.getvalue(), up.name
 with tab_record:
     rec = st.audio_input("Record from your microphone", sample_rate=44100)
+    st.caption("Mic greyed out? Open the app at **http://localhost:8501** in Chrome, Safari "
+               "or Firefox (not a Network/IP URL or an embedded preview), allow the microphone "
+               "prompt, and check *System Settings → Privacy & Security → Microphone* for "
+               "your browser.")
     if rec is not None and raw is None:
         raw, filename = rec.getvalue(), "recording.wav"
     elif rec is not None:
