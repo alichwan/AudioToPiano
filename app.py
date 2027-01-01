@@ -43,12 +43,12 @@ with st.sidebar:
     min_note = st.slider("Minimum note length (ms)", 20, 400, int(d.min_note_ms), step=10)
     suppress = st.checkbox("Suppress harmonics", d.suppress_harmonics,
                            help="Ignore peaks that are integer multiples of a stronger peak (overtones).")
-    fold = st.checkbox("Fold out-of-range pitches into A2–G6", d.fold_out_of_range,
+    fold = st.checkbox("Fold out-of-range pitches into C1–C7", d.fold_out_of_range,
                        help="If off, frequencies outside the piano range are dropped.")
     with st.expander("FFT"):
-        window = st.select_slider("Window size (samples @ 22.05 kHz)", [1024, 2048, 4096, 8192],
+        window = st.select_slider("Window size (samples @ 22.05 kHz)", [1024, 2048, 4096, 8192, 16384],
                                   value=d.window_size,
-                                  help="Larger = better frequency resolution, worse time resolution.")
+                                  help="Larger = better frequency resolution, worse time resolution. Use 8192–16384 to separate the lowest notes (C1–C2).")
         hop = st.select_slider("Hop size", [128, 256, 512, 1024], value=d.hop_size)
         smoothing = st.slider("Time smoothing (frames)", 1, 9, d.smoothing_frames, step=2)
 
@@ -62,7 +62,7 @@ params = AnalysisParams(
 # ---------------------------------------------------------------- input
 st.title("🎹 AudioToPiano")
 st.caption("Record or upload audio → Fourier analysis → dominant frequencies quantized "
-           "to the piano keys **A2–G6** → re-synthesized with piano notes only.")
+           "to the piano keys **C1–C7** → re-synthesized with piano notes only.")
 
 tab_upload, tab_record = st.tabs(["📁 Upload a file", "🎙️ Record"])
 raw, filename = None, None

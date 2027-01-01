@@ -13,7 +13,7 @@ from .pipeline import convert
 def main(argv: list[str] | None = None) -> None:
     d = AnalysisParams()
     p = argparse.ArgumentParser(prog="audiotopiano",
-                                description="Convert audio into piano notes (A2–G6).")
+                                description="Convert audio into piano notes (C1–C7).")
     p.add_argument("input", type=Path, help="input audio file (wav, mp3, flac, ogg, aiff, ...)")
     p.add_argument("-o", "--output", type=Path, help="output audio (.mp3 or .wav); "
                    "default: <input>_piano.mp3")
@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--hop", type=int, default=d.hop_size)
     p.add_argument("--keep-harmonics", action="store_true", help="disable harmonic suppression")
     p.add_argument("--no-fold", action="store_true",
-                   help="drop pitches outside A2–G6 instead of folding them by octaves")
+                   help="drop pitches outside C1–C7 instead of folding them by octaves")
     p.add_argument("--list-notes", action="store_true", help="print every detected note")
     a = p.parse_args(argv)
 

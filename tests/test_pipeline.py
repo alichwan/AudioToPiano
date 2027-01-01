@@ -15,15 +15,15 @@ def tone(freq, dur, sr=SR, amp=0.5):
 
 
 def test_range_names():
-    assert midi_to_name(MIDI_MIN) == "A2"
-    assert midi_to_name(MIDI_MAX) == "G6"
+    assert midi_to_name(MIDI_MIN) == "C1"
+    assert midi_to_name(MIDI_MAX) == "C7"
     assert abs(midi_to_freq(69) - 440) < 1e-9
 
 
 def test_quantize_fold_and_drop():
     assert quantize(60.3, fold=False) == 60
-    assert quantize(30, fold=False) is None
-    assert quantize(30, fold=True) == 54          # 30 + 24
+    assert quantize(20, fold=False) is None
+    assert quantize(20, fold=True) == 32          # 20 + 12
     assert quantize(100, fold=True) == 88         # 100 - 12
 
 

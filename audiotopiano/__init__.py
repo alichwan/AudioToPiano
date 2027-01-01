@@ -1,4 +1,4 @@
-"""AudioToPiano: turn any recording into piano notes between A2 and G6."""
+"""AudioToPiano: turn any recording into piano notes between C1 and C7."""
 
 from .analysis import AnalysisParams, NoteEvent, analyze
 from .pipeline import Conversion, convert

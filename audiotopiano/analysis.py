@@ -1,5 +1,5 @@
 """Fourier analysis: find the dominant frequencies of each frame and quantize
-them to the piano keys A2–G6, producing a list of note events."""
+them to the piano keys C1–C7, producing a list of note events."""
 
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ class AnalysisParams:
     min_note_ms: float = 70.0      # shorter notes are dropped
     smoothing_frames: int = 3      # median filter length over time (odd number)
     suppress_harmonics: bool = True
-    fold_out_of_range: bool = True  # fold pitches outside A2–G6 by octaves
-    min_freq: float = 50.0
+    fold_out_of_range: bool = True  # fold pitches outside C1–C7 by octaves
+    min_freq: float = 30.0
     max_freq: float = 5000.0
 
     def as_dict(self) -> dict:

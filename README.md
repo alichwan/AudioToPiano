@@ -1,8 +1,8 @@
 # 🎹 AudioToPiano
 
 Record or upload any audio. AudioToPiano uses the Fourier transform to find the
-main frequencies, snaps each one to the nearest piano key between **A2 (110 Hz)
-and G6 (1568 Hz)** (47 keys), and plays the audio back using only those notes.
+main frequencies, snaps each one to the nearest piano key between **C1 (32.7 Hz)
+and C7 (2093 Hz)** (73 keys), and plays the audio back using only those notes.
 
 ![Piano view](docs/piano.png)
 
@@ -72,8 +72,8 @@ If you upload a file and also record, the uploaded file is used. Remove it
 | Silence gate (dB) | Frames this much quieter than the loudest frame stay silent | Raise it (e.g. −35) to cut background noise |
 | Minimum note length (ms) | Drops very short notes | 100–150 ms for cleaner melodies |
 | Suppress harmonics | Ignores overtones (2×, 3×, … of a stronger peak) | Turn off to keep more timbre |
-| Fold out-of-range pitches | Moves pitches outside A2–G6 by octaves into the range instead of dropping them | Keep on for whistles and low voices |
-| FFT window / hop | Frequency vs. time resolution trade-off | 8192 for low bass notes, 2048 for fast passages |
+| Fold out-of-range pitches | Moves pitches outside C1–C7 by octaves into the range instead of dropping them | Keep on for whistles and low voices |
+| FFT window / hop | Frequency vs. time resolution trade-off | 8192–16384 for low bass notes (C1–C2 are only ~2–4 Hz apart), 2048 for fast passages |
 
 ### Command line
 
@@ -94,7 +94,7 @@ Options:
 --min-note-ms MS       minimum note duration (default 70)
 --window N / --hop N   FFT window and hop size in samples at 22.05 kHz
 --keep-harmonics       disable harmonic suppression
---no-fold              drop pitches outside A2–G6 instead of folding them
+--no-fold              drop pitches outside C1–C7 instead of folding them
 --list-notes           print every detected note
 ```
 
@@ -120,7 +120,7 @@ open("song.mid", "wb").write(conv.midi())
 4. **Harmonic suppression** (optional): peaks close to an integer multiple of a
    stronger peak are treated as overtones and skipped.
 5. **Quantization**: each frequency becomes `midi = 69 + 12·log2(f / 440)`,
-   rounded to the nearest key and folded into A2–G6 (MIDI 45–91). The strongest
+   rounded to the nearest key and folded into C1–C7 (MIDI 24–96). The strongest
    *N* keys per frame are kept.
 6. **Note tracking**: a median filter over time removes flicker, runs of active
    frames become notes, and short notes are dropped. Velocity comes from the
@@ -134,7 +134,7 @@ open("song.mid", "wb").write(conv.midi())
 ```
 app.py                     Streamlit web app
 audiotopiano/
-  notes.py                 note names, MIDI <-> Hz, quantization to A2–G6
+  notes.py                 note names, MIDI <-> Hz, quantization to C1–C7
   audio_io.py              decoding (soundfile, ffmpeg fallback) and MP3/WAV encoding
   analysis.py              STFT, peak picking, quantization, note tracking
   synth.py                 piano synthesizer and MIDI writer
@@ -157,5 +157,6 @@ python -m pytest
   file is damaged.
 - **Too many or random notes**: raise the peak threshold and the silence gate, lower
   the polyphony, and increase the minimum note length.
-- **Missing low notes**: use a larger FFT window (8192).
+- **Missing or wrong low notes**: use a larger FFT window (8192 or 16384). Below C2,
+  neighbouring keys are only a few Hz apart, so the default window can't always tell them apart.
 - **Recording doesn't start**: allow microphone access for `localhost` in your browser.
